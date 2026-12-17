@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell</title>
+    <style>
+        /* =========================
+           GENERAL STYLES
+        ========================== */
+
+        :root {
+            --primary: #102c43;
+            --secondary: #08736e;
+            --accent: #a8eee4;
+            --background: #f5f8fa;
+            --white: #ffffff;
+            --text: #183347;
+            --muted: #526879;
+            --border: #d6e2e7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.3;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        section {
+            margin-bottom: 65px;
+            scroll-margin-top: 25px;
+        }
+
+        /* =========================
+           HEADER AND NAVIGATION
+        ========================== */
+
+        header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 35px 6%;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            margin: 22px 0 45px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--accent);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            max-width: 850px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 750px;
+            color: #d5e6ed;
+            font-size: 18px;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 45px 5%;
+        }
+
+        .intro-text {
+            max-width: 850px;
+        }
+
+        /* =========================
+           CONTENT CARDS
+        ========================== */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(250px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        article {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 3px 12px rgba(16, 44, 67, 0.04);
+        }
+
+        article h3 {
+            margin: 10px 0;
+            font-size: 19px;
+        }
+
+        article p {
+            margin-bottom: 15px;
+        }
+
+        small {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================
+           MINDWELL DOWNLOAD SECTION
+        ========================== */
+
+        .mindwell-section {
+            background: #e9f6f4;
+            border: 1px solid #c6e5df;
+            border-radius: 16px;
+            padding: 35px;
+        }
+
+        .mindwell-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .mindwell-label {
+            display: inline-block;
+            background: #d1eee8;
+            color: #075c57;
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .mindwell-section h2 {
+            color: var(--primary);
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .mindwell-description {
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .mindwell-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .detail-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        .download-button {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            margin: 15px 0;
+            transition: background 0.3s ease;
+            border: none;
+        }
+
+        .download-button:hover {
+            background: #075c57;
+            text-decoration: none;
+        }
+
+        .installation-guide {
+            margin-top: 30px;
+            text-align: left;
+            background: var(--white);
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .installation-guide h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .installation-guide ol {
+            padding-left: 22px;
+        }
+
+        .installation-guide li {
+            margin-bottom: 8px;
+        }
+
+        .download-note {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* =========================
+           ROADMAP
+        ========================== */
+
+        .roadmap-card {
+            border-top: 4px solid var(--secondary);
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 30px 6%;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--accent);
+        }
+
+        /* =========================
+           MOBILE RESPONSIVENESS
+        ========================== */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 28px 6%;
+            }
+
+            nav {
+                gap: 12px;
+                margin-bottom: 35px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            main {
+                padding: 35px 5%;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .mindwell-section {
+                padding: 25px 17px;
+            }
+
+            .mindwell-section h2 {
+                font-size: 27px;
+            }
+
+            .download-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+     <section id="mindwell">
+
+            <div class="mindwell-section">
+
+                <div class="mindwell-content">
+
+                    <span class="mindwell-label">
+                        AVAILABLE FOR WINDOWS
+                    </span>
+
+                    <h2>Introducing MindWell</h2>
+
+                    <h3>Adolescent Stress System</h3>
+
+                    <p class="mindwell-description">
+
+                        MindWell is a desktop application designed
+                        to support structured adolescent stress
+                        assessment and the recording of assessment
+                        results.
+
+                        It provides a digital platform for
+                        questionnaire-based stress assessment
+                        and review of assessment history.
+
+                    </p>
+
+
+                    <div class="mindwell-details">
+
+                        <div class="detail-item">
+                            <strong>Version:</strong> 1.0.0
+                        </div>
+
+                        <div class="detail-item">
+                            <strong>Platform:</strong> Windows
+                        </div>
+
+                        <div class="detail-item">
+                            <strong>Format:</strong> EXE Installer
+                        </div>
+
+                    </div>
+
+
+                    <!-- REPLACE THIS URL WITH YOUR GOOGLE DRIVE DOWNLOAD LINK -->
+
+                    <a
+                        href="MindWell_Setup.exe"
+                        class="download-button"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Download MindWell for Windows
+
+                    </a>
+
+
+                    <p class="download-note">
+                        Windows desktop installer · Version 1.0.0
+                    </p>
+
+
+                    <!-- INSTALLATION INSTRUCTIONS -->
+
+                    <div class="installation-guide">
+
+                        <h3>How to Install MindWell</h3>
+
+                        <ol>
+
+                            <li>
+                                Click the Download MindWell button.
+                            </li>
+
+                            <li>
+                                Save the installer to your computer.
+                            </li>
+
+                            <li>
+                                Locate the downloaded
+                                MindWell_Setup.exe file.
+                            </li>
+
+                            <li>
+                                Double-click the installer and
+                                follow the installation instructions.
+                            </li>
+
+                            <li>
+                                Launch MindWell from your
+                                Windows Desktop or Start Menu.
+                            </li>
+
+                        </ol>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+</body>
+</html>

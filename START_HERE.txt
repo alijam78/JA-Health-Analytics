@@ -1,0 +1,8 @@
+GOOGLE SITES SETUP
+1. Open index.html locally to preview the portfolio. Google Sites does not import this HTML as a native site.
+2. Sign in at https://sites.google.com/new and choose Blank. Name the site JA Health Analytics & AI Research.
+3. Create Home, About, Publications, Projects, and Roadmap pages. Copy the corresponding visible text from index.html into each page. Use a navy/teal theme.
+4. Verify publication links, credentials and dates. Add only authorized materials and a professional contact email if desired.
+5. To deploy the demonstration, create a GitHub repository and upload app.py and requirements.txt. At https://share.streamlit.io/ deploy app.py from that repository. Add its actual URL to Google Sites after testing. Alternatively run pip install -r requirements.txt then streamlit run app.py locally.
+6. Publish Google Sites, select public viewing if appropriate, and test in a private browser.
+7. Keep dated originals of pre-filing evidence separate from this newly prepared portfolio. Do not represent AI-assisted new code as your historical work. Verify and document your own contributions. Ask counsel to review before submitting to USCIS.
